@@ -134,10 +134,10 @@ Dosen cung cấp đủ ba thứ cho tích hợp **Zalo Calling**:
 - **Loa**: chọn `media_player.dosen_pro_loa`; tiếng người bên kia đi qua bộ đàm `POST /api/dosen_pro/intercom/<entry_id>?k=<khoá>`
   (G.711 A-law 8 kHz theo thời gian thật). Khoá riêng của mỗi thiết bị tự sinh và nằm trong dữ liệu mục cấu hình. Trong lúc có
   cuộc gọi.
-- **Hình từ điện thoại lên màn**: **tự động**. Khi tích hợp Zalo Call báo cuộc gọi đến / đang gọi, màn hiện tên người gọi; nghe máy thì
+- **Hình từ điện thoại lên màn**: **tự động**. Khi tích hợp Ralo báo cuộc gọi đến / đang gọi, màn hiện tên người gọi; nghe máy thì
   hiện hình video của cuộc gọi (luồng `/api/call/video/view` của app Zalo, giống cửa sổ popup) bằng đường độ trễ thấp; kết thúc thì gỡ.
-  Tên người gọi **cỡ lớn**, lấy từ danh bạ Zalo (tra theo mã người gọi qua tích hợp Zalo Call, không khai thêm gì); chưa có trong danh bạ thì hiện «Có người gọi», không bao giờ hiện dãy số. Cuộc gọi thoại chỉ hiện chữ. Tắt ở thẻ «Màn hình Dosen» → *Màn hình camera* → «Hiện cuộc gọi Zalo». Địa chỉ app Zalo lấy từ mục
-  cấu hình của tích hợp Zalo Call, không cần khai thêm.
+  Tên người gọi **cỡ lớn**, lấy từ danh bạ Zalo (tra theo mã người gọi qua tích hợp Ralo, không khai thêm gì); chưa có trong danh bạ thì hiện «Có người gọi», không bao giờ hiện dãy số. Cuộc gọi thoại chỉ hiện chữ. Tắt ở thẻ «Màn hình Dosen» → *Màn hình camera* → «Hiện cuộc gọi Zalo». Địa chỉ app Zalo lấy từ mục
+  cấu hình của tích hợp Ralo, không cần khai thêm.
 
 > Phía Zalo Calling cần bản có hỗ trợ Dosen làm mic/loa; bản đó chưa có trong kho Zalo Calling công khai tại thời điểm phát hành này.
 
