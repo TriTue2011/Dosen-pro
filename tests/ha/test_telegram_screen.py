@@ -23,7 +23,7 @@ async def _tele_entry(hass):
 
 
 async def _zalo_entry(hass):
-    MockConfigEntry(domain="zalo_call", data={"url": "http://172.16.10.200:8090"}, title="Zalo").add_to_hass(hass)
+    MockConfigEntry(domain="ralo", data={"url": "http://172.16.10.200:8090"}, title="Zalo").add_to_hass(hass)
 
 
 async def _fire(hass, event, **data):
@@ -66,11 +66,11 @@ async def test_only_listed_ids_reach_the_screen_for_telegram_and_zalo(hass):
     await hass.data[DOMAIN][entry.entry_id].display.async_set({"call_screen_ids": "6518712943, 6643404425553198601"})
     before = len(_cam().screen.calls)
     await _fire(hass, "telegram_call_call_state", state="incoming", call_id="x", user_id=999, name="Lạ", video=True)
-    await _fire(hass, "zalo_call_call_state", state="incoming", call_id="y", thread_id="111", peer="Lạ", call_type="video")
+    await _fire(hass, "ralo_call_state", state="incoming", call_id="y", thread_id="111", peer="Lạ", call_type="video")
     assert len(_cam().screen.calls) == before                                        # người ngoài danh sách: không lên màn
     await _fire(hass, "telegram_call_call_state", state="incoming", call_id="x2", user_id=6518712943, name="Đại ca", video=True)
     assert _calls("call")[-1]["name"] == "Đại ca"
-    await _fire(hass, "zalo_call_call_state", state="incoming", call_id="y2", thread_id="6643404425553198601", peer="Đại ca", call_type="video")
+    await _fire(hass, "ralo_call_state", state="incoming", call_id="y2", thread_id="6643404425553198601", peer="Đại ca", call_type="video")
     assert _calls("call")[-1]["owner"] == "zalo_call"
     await hass.data[DOMAIN][entry.entry_id].display.async_set({"call_screen_ids": ""})      # trống: mọi người
     n = len(_calls("call"))

@@ -7,11 +7,11 @@ from custom_components.dosen_pro.const import DOMAIN
 
 
 async def _zalo_entry(hass, url="http://172.16.10.200:8090"):
-    MockConfigEntry(domain="zalo_call", data={"url": url}, title="Zalo").add_to_hass(hass)
+    MockConfigEntry(domain="ralo", data={"url": url}, title="Zalo").add_to_hass(hass)
 
 
 async def _fire(hass, **data):
-    hass.bus.async_fire("zalo_call_call_state", data)
+    hass.bus.async_fire("ralo_call_state", data)
     await hass.async_block_till_done()
 
 

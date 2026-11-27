@@ -16,8 +16,8 @@ from yarl import URL
 from .api import DosenApiError
 
 _LOGGER = logging.getLogger(__name__)
-ZALO_DOMAIN = "zalo_call"
-EVENT_CALL_STATE = "zalo_call_call_state"
+ZALO_DOMAIN = "ralo"                                  # tích hợp Ralo (đổi tên từ zalo_call 27/11)
+EVENT_CALL_STATE = "ralo_call_state"
 OWNER_TEXT, OWNER_VIDEO = "zalo_call", "zalo_call_video"
 RING_STATES = ("incoming", "ringing")
 TERMINAL_STATES = ("ended", "missed", "rejected", "declined", "no_answer", "error")
